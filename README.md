@@ -1,4 +1,4 @@
-# He Lab website
+# AI4PH Lab website
 
 Static website for **https://luheholly.com**, built with plain HTML, CSS, and JavaScript. There is no build step or package installation.
 
@@ -24,6 +24,7 @@ Then open <http://localhost:8000>. Publications are loaded from `data/publicatio
 ## Updating the site
 
 - **Publications:** add real BibTeX entries to `data/publications.bib`. Use `keywords = {selected}` to feature an entry on the homepage. Titles link to the DOI when a `doi` field is present, or to the `url` field otherwise.
+- **Projects:** add and update project records in `data/projects.json`. Copy an existing object and fill in its fields; only `title`, `status`, and `summary` are required. Use `description` for more context, `period` for dates, arrays for `funders`, `team`, `partners`, and `outcomes`, and `{ "label": "Project website", "url": "https://..." }` objects in `links`. Keep unused optional values as empty strings or empty arrays. Status options are `active`, `published`, `completed`, and `planning`. The site renders these records on `projects.html` automatically.
 - **People and research:** edit the sections in `index.html` with current, verified information.
 - **Design:** shared styles are in `assets/style.css`. `assets/sky.js` changes colors by each visitor's local time; add `?sky=sunrise`, `?sky=day`, `?sky=sunset`, or `?sky=night` to preview a phase.
 

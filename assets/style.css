@@ -1,5 +1,5 @@
 /* ==========================================================
-   He Lab · shared styles (lab site + personal page)
+   AI4PH Lab · shared styles (lab site + personal page)
    Colors change with the time of day: see assets/sky.js,
    which sets <html data-sky="sunrise|day|sunset|night">.
    ========================================================== */
@@ -62,7 +62,8 @@ img { max-width: 100%; display: block; }
 .logo { display: flex; align-items: center; gap: 10px; font: 700 22px Fraunces, Georgia, serif; color: var(--ink); text-decoration: none; }
 .logo svg { width: 24px; height: 28px; flex: none; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 2px; font-size: 15px; }
-.site-header nav a { color: var(--ink); text-decoration: none; padding: 10px; }
+.site-header nav a { color: var(--ink); text-decoration: none; padding: 10px; border-radius: 999px; }
+.site-header nav a[aria-current="page"] { color: var(--green-text); background: var(--card); font-weight: 700; }
 
 /* ---------- Hero ---------- */
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--bloom-text); margin-bottom: 12px; }
@@ -113,6 +114,7 @@ section { padding: 36px 0; }
 .stack .card span { color: var(--sub); }
 
 .projects > h3 { margin: 30px 0 10px; font-size: 20px; }
+.research-project-link { margin-top: 22px; }
 .proj { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .proj:last-child { border-bottom: 1px solid var(--line); }
 .proj p { flex: 1 1 100%; font-size: 15px; color: var(--sub); }
@@ -120,6 +122,23 @@ section { padding: 36px 0; }
 .tag.bloom { background: var(--bloom); }
 .tag.grow { background: var(--green); }
 .tag.seed { background: var(--card2); color: var(--green-text); }
+.tag.active { background: var(--green); }
+.tag.published { background: var(--bloom); }
+.tag.completed { background: var(--bloom); }
+.tag.planning { background: var(--card2); color: var(--green-text); }
+.projects-page { padding-top: 38px; }
+.projects-page h1 { margin: 0 0 12px; font-size: clamp(36px, 6vw, 50px); }
+.page-lead { max-width: 62ch; color: var(--sub); margin-bottom: 28px; }
+.project-list { display: grid; gap: 16px; }
+.project-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; background: var(--card); }
+.project-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 8px; }
+.project-heading h2 { font-size: 23px; }
+.project-summary { color: var(--sub); }
+.project-description { margin-top: 12px; }
+.project-detail { display: grid; grid-template-columns: minmax(90px, 125px) minmax(0, 1fr); gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+.project-detail b { color: var(--green-text); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty-state { color: var(--mute); padding: 16px 0; }
 
 /* ---------- Publications (filled from data/publications.bib) ---------- */
 .pubs { list-style: none; margin: 0; padding: 0; counter-reset: pub; }
@@ -159,6 +178,8 @@ footer { border-top: 1px solid var(--line); padding: 18px 0 40px; display: flex;
 }
 @media (max-width: 520px) {
   .people { grid-template-columns: 1fr; }
+  .project-card { padding: 18px; }
+  .project-detail { grid-template-columns: 1fr; gap: 2px; }
 }
 
 /* ---------- Hover icon: follows the sky ---------- */
